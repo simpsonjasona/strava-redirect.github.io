@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting...</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; }
+        .loader { margin-top: 20px; font-size: 1.2em; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="loader">
+        <p>Return to Adaptiv...</p>
+        <p>If the app doesn't open, <a id="manual-link" href="#">click here</a>.</p>
+    </div>
+
+    <script>
+        // 1. Define your app's custom scheme
+        // This MUST match the scheme in your AndroidManifest/Info.plist
+        const appScheme = "adaptiv://strava/callback";
+
+        // 2. Get the parameters (code, state, scope) from the URL
+        const params = window.location.search;
+
+        // 3. Construct the deep link
+        const targetUrl = appScheme + params;
+
+        // 4. Update the manual link just in case automatic redirect fails
+        document.getElementById('manual-link').href = targetUrl;
+
+        // 5. Trigger the redirect immediately
+        window.location.href = targetUrl;
+        
+        // Optional: Close window after a delay (some browsers block this, but it helps clean up)
+        setTimeout(function() {
+            window.close();
+        }, 1000);
+    </script>
+</body>
+</html>
